@@ -4,9 +4,9 @@ Mapa de todos os sistemas: `C:\GitHub\Desenvolvimento\MAPA_SISTEMAS.md`.
 
 ## Onde paramos
 
-- **09/12/2026:** capa Modelo B aprovada pelo Erycles, com identidade Treèle, foto oficial da fachada do Jockey Residencial e cartões informativos de TI e Qualidade. Os links Microsoft, Google, login direto e recuperação de senha permanecem iguais. O relato anônimo segue fora da capa de produção até validação no GLPI SaaS.
+- **09/12/2026:** capa Modelo B aprovada pelo Erycles, com identidade Treèle, foto oficial da fachada do Jockey Residencial e cartões informativos de TI e Qualidade. Os links Microsoft, Google, login direto e recuperação de senha permanecem iguais. O conteúdo ganhou espaçamento responsivo; o controle discreto Relato anônimo no rodapé apenas explica que o canal da Qualidade está em teste, sem link ou coleta.
 - **Próximo passo:** verificar a capa no domínio oficial após deploy e testar SSO Microsoft e Google com contas autorizadas. A validação funcional de SSO depende dessas contas.
-- **Pendente com a TI:** validar o canal sem login e o encaminhamento dos formulários no GLPI SaaS antes de anunciar relato anônimo na capa.
+- **Pendente com a TI:** validar o canal sem login e o encaminhamento dos formulários no GLPI SaaS antes de disponibilizar o envio de relato anônimo.
 
 ## O que é
 Página de entrada da **Central de Suporte da Treèle** ("Central de Suporte | Treèle"). O GLPI em si roda na nuvem
@@ -34,3 +34,4 @@ Uma linha por trabalho, a mais recente no fim: `AAAA-MM-DD · pessoa · IA usada
 - 2026-11-11 · Erycles · Claude Code · botão "Entrar com Google" (OAuth SSO aplicação 2) abaixo do Microsoft; texto do passo 1 · (este commit)
 - 2026-12-09 · Erycles · ChatGPT · capa Modelo B com ativos oficiais e links mantidos; publicação autorizada · (este commit)
 - 2026-12-09 — Erycles — ChatGPT — trocada somente a foto do banner por [fachada do Jockey Residencial](https://treele.com.br/empreendimento/jockey-residencial/) ([imagem original](https://treele.com.br/wp-content/uploads/2020/11/fotos-jockey-2-1536x864.jpg)); links mantidos — (este commit)
+- 2026-12-09 — Erycles — ChatGPT — mais respiro na capa e aviso discreto do canal de relato anônimo da Qualidade no rodapé, sem envio nem link — (este commit)
