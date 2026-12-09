@@ -4,9 +4,9 @@ Mapa de todos os sistemas: `C:\GitHub\Desenvolvimento\MAPA_SISTEMAS.md`.
 
 ## Onde paramos
 
-- **09/12/2026:** capa Modelo B aprovada pelo Erycles, com identidade Treèle, foto oficial da fachada do Jockey Residencial e cartões informativos de TI e Qualidade. Os links Microsoft, Google, login direto e recuperação de senha permanecem iguais. O conteúdo ganhou espaçamento responsivo; o controle discreto Relato anônimo no rodapé apenas explica que o canal da Qualidade está em teste, sem link ou coleta.
+- **09/12/2026:** capa Modelo B aprovada pelo Erycles, com identidade Treèle, foto oficial da fachada do Jockey Residencial e cartões informativos de TI e Qualidade. Os links Microsoft, Google, login direto e recuperação de senha permanecem iguais. O conteúdo ganhou espaçamento responsivo; o link discreto Relato anônimo para a Qualidade no rodapé direciona para o formulário público, validado sem login. A rota Vercel lê o destino de QUALITY_ANON_FORM_URL (somente produção); não colocar o identificador de acesso no Git.
 - **Próximo passo:** verificar a capa no domínio oficial após deploy e testar SSO Microsoft e Google com contas autorizadas. A validação funcional de SSO depende dessas contas.
-- **Pendente com a TI:** validar o canal sem login e o encaminhamento dos formulários no GLPI SaaS antes de disponibilizar o envio de relato anônimo.
+- **Com a TI:** se o GLPI gerar outro link público para o formulário, atualizar QUALITY_ANON_FORM_URL no Vercel e fazer novo deploy. Se o formulário mudar de ID, conferir também a validação de destino da rota.
 
 ## O que é
 Página de entrada da **Central de Suporte da Treèle** ("Central de Suporte | Treèle"). O GLPI em si roda na nuvem
@@ -35,3 +35,4 @@ Uma linha por trabalho, a mais recente no fim: `AAAA-MM-DD · pessoa · IA usada
 - 2026-12-09 · Erycles · ChatGPT · capa Modelo B com ativos oficiais e links mantidos; publicação autorizada · (este commit)
 - 2026-12-09 — Erycles — ChatGPT — trocada somente a foto do banner por [fachada do Jockey Residencial](https://treele.com.br/empreendimento/jockey-residencial/) ([imagem original](https://treele.com.br/wp-content/uploads/2020/11/fotos-jockey-2-1536x864.jpg)); links mantidos — (este commit)
 - 2026-12-09 — Erycles — ChatGPT — mais respiro na capa e aviso discreto do canal de relato anônimo da Qualidade no rodapé, sem envio nem link — (este commit)
+- 2026-12-09 — Erycles — ChatGPT — atalho discreto para o relato anônimo da Qualidade; destino mantido na configuração do Vercel — (este commit)
