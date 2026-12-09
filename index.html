@@ -1,105 +1,34 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#27444a">
-  <meta name="description" content="Central de suporte interno da Treèle.">
-  <title>Central de Suporte | Treèle</title>
-  <link rel="icon" type="image/svg+xml" href="assets/glpi-logo-orange.svg?v=20261030b">
-  <style>
-    :root { color-scheme: light; --green:#27444a; --deep:#1d363b; --lime:#d9db15; --blue:#00a7df; --cream:#f4f1e8; --ink:#253c42; --muted:#748286; --line:#e2e3dd; }
-    * { box-sizing:border-box; }
-    html { min-height:100%; background:var(--cream); }
-    body { min-height:100vh; margin:0; color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:radial-gradient(circle at 86% 10%,rgba(0,167,223,.09),transparent 29rem),radial-gradient(circle at 8% 92%,rgba(217,219,21,.11),transparent 27rem),var(--cream); }
-    a { color:inherit; }
-    .page { width:min(1120px,calc(100% - 36px)); min-height:100vh; margin:0 auto; display:grid; place-items:center; padding:54px 0 30px; }
-    .wrap { width:100%; }
-    .portal { min-height:590px; display:grid; grid-template-columns:.86fr 1.14fr; overflow:hidden; border:1px solid rgba(39,68,74,.08); border-radius:30px; background:#fff; box-shadow:0 28px 80px rgba(37,60,66,.16); }
-    .brand-panel { position:relative; overflow:hidden; padding:clamp(38px,5vw,62px); display:flex; flex-direction:column; justify-content:space-between; background:var(--green); color:#fff; }
-    .brand-panel::before,.brand-panel::after { content:""; position:absolute; border-radius:50%; pointer-events:none; }
-    .brand-panel::before { width:310px; height:310px; right:-190px; top:-170px; border:50px solid rgba(0,167,223,.13); }
-    .brand-panel::after { width:250px; height:250px; left:-155px; bottom:-150px; border:42px solid rgba(217,219,21,.12); }
-    .logo { position:relative; z-index:1; width:min(210px,78%); height:auto; }
-    .brand-copy { position:relative; z-index:1; }
-    .brand-copy p { margin:0 0 13px; color:rgba(255,255,255,.68); font-size:.78rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase; }
-    .brand-copy h1 { max-width:390px; margin:0; font-size:clamp(2.65rem,5vw,4.85rem); line-height:.96; letter-spacing:-.055em; }
-    .brand-copy h1 span { color:var(--lime); }
-    .content { padding:clamp(38px,6vw,76px); display:flex; flex-direction:column; justify-content:center; }
-    .eyebrow { margin:0 0 13px; color:var(--blue); font-size:.78rem; font-weight:850; letter-spacing:.14em; text-transform:uppercase; }
-    h2 { max-width:550px; margin:0; color:var(--green); font-size:clamp(2rem,4vw,3.4rem); line-height:1.03; letter-spacing:-.05em; }
-    .lead { max-width:540px; margin:21px 0 30px; color:var(--muted); font-size:1.05rem; line-height:1.65; }
-    .login-actions { max-width:430px; display:grid; gap:12px; }
-    .button { width:100%; min-height:58px; padding:0 25px; border:1px solid transparent; border-radius:12px; display:inline-flex; align-items:center; justify-content:center; gap:12px; background:var(--green); color:#fff; font-size:1rem; font-weight:780; text-decoration:none; box-shadow:0 14px 30px rgba(39,68,74,.18); transition:transform .18s ease,background .18s ease,box-shadow .18s ease; }
-    .button:hover { transform:translateY(-2px); background:var(--deep); box-shadow:0 18px 36px rgba(39,68,74,.24); }
-    .button.secondary { border-color:#cfd8da; background:#fff; color:var(--green); box-shadow:none; }
-    .button.secondary:hover { border-color:var(--green); background:#f8faf9; box-shadow:none; }
-    .button svg { width:20px; height:20px; }
-    .ms-mark { width:20px; height:20px; display:grid; grid-template-columns:1fr 1fr; gap:2px; }
-    .ms-mark i:nth-child(1){background:#f35325}.ms-mark i:nth-child(2){background:#81bc06}.ms-mark i:nth-child(3){background:#05a6f0}.ms-mark i:nth-child(4){background:#ffba08}
-    .button.google { border-color:#cfd8da; background:#fff; color:var(--ink); box-shadow:0 10px 24px rgba(39,68,74,.1); }
-    .button.google:hover { border-color:var(--green); background:#f8faf9; box-shadow:0 14px 30px rgba(39,68,74,.14); }
-    .g-mark { width:20px; height:20px; flex:none; }
-    .recovery-links { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 16px; margin-top:2px; }
-    .forgot { color:var(--muted); font-size:.82rem; font-weight:650; text-underline-offset:3px; }
-    .button:focus-visible,.utility a:focus-visible { outline:3px solid rgba(0,167,223,.36); outline-offset:4px; }
-    .steps { margin:34px 0 0; padding:29px 0 0; border-top:1px solid var(--line); display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-    .step { min-width:0; }
-    .step b { width:30px; height:30px; margin-bottom:11px; border-radius:9px; display:grid; place-items:center; background:rgba(0,167,223,.1); color:var(--green); font-size:.82rem; }
-    .step strong { display:block; margin-bottom:4px; color:var(--ink); font-size:.88rem; }
-    .step span { color:var(--muted); font-size:.78rem; line-height:1.45; }
-    .utility { padding:20px 5px 0; display:flex; justify-content:space-between; gap:18px; color:var(--muted); font-size:.82rem; }
-    .utility a { text-underline-offset:3px; }
-    @media (max-width:850px) { .page{padding-top:24px}.portal{grid-template-columns:1fr}.brand-panel{min-height:300px;gap:60px}.brand-copy h1{max-width:520px} }
-    @media (max-width:560px) { .page{width:min(100% - 24px,1120px);padding-bottom:20px}.portal{border-radius:22px}.brand-panel{min-height:265px;padding:32px 28px}.logo{width:165px}.content{padding:38px 28px 42px}.button{width:100%}.steps{grid-template-columns:1fr;gap:17px}.step{display:grid;grid-template-columns:38px 1fr;column-gap:8px}.step b{grid-row:span 2}.utility{flex-direction:column;align-items:center;text-align:center} }
-    @media (prefers-reduced-motion:reduce) { * { transition:none!important; } }
-  </style>
-  <link rel="stylesheet" href="assets/portal-visual.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Central de Suporte da Treèle Construtora. Acesse o GLPI para abrir e acompanhar seus chamados.">
+<title>Central de Suporte | Treèle</title>
+<link rel="icon" href="assets/treele-icon.png" type="image/png">
+<style>
+:root{--petrol:#005066;--ink:#253c42;--deep:#003442;--lime:#d4df00;--paper:#f7f8f4;--white:#fff;--line:#d6dfda;--muted:#476167}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif} a{color:var(--petrol);text-underline-offset:.2em} a:hover{text-decoration-thickness:2px} a:focus-visible{outline:3px solid #0081a3;outline-offset:4px}
+.wrap{width:min(1120px,calc(100% - 48px));margin:auto}.top{background:var(--white);border-bottom:1px solid var(--line)}.top .wrap{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:17px}.brand{background:var(--petrol);border-radius:8px;padding:6px 10px}.brand img{width:121px;height:auto;display:block}.label{font-size:.73rem;letter-spacing:.10em;font-weight:750;text-transform:uppercase}.label sup{font-size:inherit}.top .label{color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:6px 12px;white-space:nowrap}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--petrol);color:white}.hero-media{position:absolute;inset:0 0 0 55%;z-index:-2;background:url('assets/treele-institucional.webp') center 39% / cover no-repeat}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--petrol) 0%,var(--petrol) 49%,rgba(0,64,81,.9) 58%,rgba(0,50,65,.23) 100%)}.hero .wrap{padding:38px 0 42px}.hero h1{font-size:clamp(2.22rem,5vw,3.6rem);letter-spacing:-.046em;line-height:1.08;margin:0}.hero h1:after{content:"";display:block;width:64px;height:4px;border-radius:4px;background:var(--lime);margin:18px 0 11px}.hero p{font-size:clamp(1rem,2vw,1.17rem);margin:0;color:#eef5f6}
+.dashboard{padding:28px 0 22px}.card{max-width:550px;margin:0 auto;background:white;border:1px solid var(--line);border-radius:18px;padding:22px 32px 24px;box-shadow:0 8px 26px rgba(0,52,66,.05);text-align:center}.card h2{color:var(--deep);font-size:1.55rem;margin:0 0 16px;letter-spacing:-.025em}.signin{display:grid;gap:10px}.button{display:flex;align-items:center;justify-content:center;position:relative;min-height:49px;border:1px solid var(--petrol);border-radius:9px;gap:10px;font-weight:700;text-decoration:none;padding:9px 12px}.button.sso-ms{background:var(--petrol);color:white}.button.sso-ms:hover{background:var(--deep)}.button.sso-g:hover{background:#eff6f7}.button svg{width:20px;height:20px;flex:none}.local{margin:14px 0 10px}.recovery{border-top:1px solid #e7eeeb;margin-top:8px;padding-top:10px;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;font-size:.84rem}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px auto 0;max-width:880px}.area{display:flex;align-items:center;gap:14px;padding:15px 17px;background:white;border:1px solid var(--line);border-radius:12px}.area svg{width:32px;height:32px;flex:none;color:var(--petrol)}.area-copy{padding-left:13px;border-left:3px solid var(--lime);min-width:0}.area h2{font-size:1.06rem;line-height:1.25;margin:0 0 3px;color:var(--deep)}.area p{font-size:.85rem;color:var(--muted);margin:0;line-height:1.38}.badge{font-size:.71rem;font-weight:700;color:var(--deep);padding:4px 8px;background:#eef2ca;border-radius:99px;white-space:nowrap;margin-left:auto} footer .wrap{display:flex;justify-content:space-between;gap:12px;padding:12px 0 18px;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}
+@media(max-width:640px){.wrap{width:calc(100% - 32px)}.top .wrap{min-height:60px}.brand img{width:111px}.hero .wrap{padding:30px 0 34px}.hero-media{inset:0 0 0 42%;opacity:.65}.hero:after{background:linear-gradient(90deg,var(--petrol) 6%,rgba(0,80,102,.98) 36%,rgba(0,72,93,.57) 100%)}.areas{grid-template-columns:1fr;gap:10px}.dashboard{padding-top:18px}.card{padding:18px}.area{padding:13px;gap:10px}.area svg{width:26px;height:26px}.area-copy{padding-left:9px}footer .wrap{flex-wrap:wrap}}
+</style>
 </head>
 <body>
-  <main class="page">
-    <div class="wrap">
-      <section class="portal" aria-labelledby="page-title">
-        <div class="brand-panel">
-          <button class="logo-action" type="button" aria-label="Animar logo Treèle" title="Treèle Construtora"><img class="logo" src="assets/logo-treele.png" alt="Treèle Construtora"></button>
-          <div class="brand-copy"><p>CENTRAL DE SUPORTE</p><h1 id="page-title">Treèle Suporte<span>.</span></h1></div>
-        </div>
-        <div class="content">
-          <p class="eyebrow">Central de suporte</p>
-          <h2>Como podemos ajudar?</h2>
-          <p class="lead">Abra uma solicitação para a equipe de TI e acompanhe o atendimento em um só lugar.</p>
-          <div class="login-actions">
-            <a class="button" href="https://treele.us5.glpi-network.cloud/plugins/oauthsso/front/login.php?plugin_oauthsso_applications_id=1&amp;redirect=">
-              <span class="ms-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              Entrar com Microsoft
-            </a>
-            <a class="button google" href="https://treele.us5.glpi-network.cloud/plugins/oauthsso/front/login.php?plugin_oauthsso_applications_id=2&amp;redirect=">
-              <svg class="g-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.5l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.7c-.5 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.7 24c0-1.6.3-3.1.8-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
-              Entrar com Google
-            </a>
-            <a class="button secondary" href="https://treele.us5.glpi-network.cloud/">Entrar com usuário e senha</a>
-            <div class="recovery-links">
-              <a class="forgot" href="https://passwordreset.microsoftonline.com/">Esqueci a senha Microsoft</a>
-              <a class="forgot" href="https://treele.us5.glpi-network.cloud/front/lostpassword.php?lostpassword=1">Recuperar senha do GLPI</a>
-            </div>
-          </div>
-          <div class="steps" aria-label="Como funciona">
-            <div class="step"><b>1</b><strong>Acesse</strong><span>Use sua conta Microsoft ou Google.</span></div>
-            <div class="step"><b>2</b><strong>Solicite</strong><span>Escolha o formulário ideal.</span></div>
-            <div class="step"><b>3</b><strong>Acompanhe</strong><span>Consulte respostas e andamento.</span></div>
-          </div>
-        </div>
-      </section>
-      <footer class="utility"><span>Central interna de suporte · Treèle Construtora</span><a href="https://treele.com.br/">Site institucional</a></footer>
-    </div>
-  </main>
-  <script>
-    document.querySelector('.logo-action').addEventListener('click', function () {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const logo = this.querySelector('.logo');
-      logo.getAnimations().forEach(animation => animation.cancel());
-      logo.animate([{ transform: 'rotate(0deg) scale(1)' }, { transform: 'rotate(180deg) scale(.92)' }, { transform: 'rotate(360deg) scale(1)' }], { duration: 620, easing: 'cubic-bezier(.22,.8,.22,1)' });
-    });
-  </script>
-</body>
-</html>
+<header class="top"><div class="wrap"><div class="brand"><img src="assets/treele-logo.png" alt="Treèle Construtora"></div><span class="label">Portal interno</span></div></header>
+<main>
+<section class="hero" aria-labelledby="page-title"><div class="hero-media" aria-hidden="true"></div><div class="wrap"><h1 id="page-title">Central de Suporte</h1><p>Abra e acompanhe seus chamados.</p></div></section>
+<div class="wrap dashboard">
+<section class="card" aria-labelledby="access"><h2 id="access">Acessar o portal</h2>
+<div class="signin">
+<a class="button sso-ms" href="https://treele.us5.glpi-network.cloud/plugins/oauthsso/front/login.php?plugin_oauthsso_applications_id=1&amp;redirect="><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#f25022" d="M2 2h9v9H2z"/><path fill="#7fba00" d="M13 2h9v9h-9z"/><path fill="#00a4ef" d="M2 13h9v9H2z"/><path fill="#ffb900" d="M13 13h9v9h-9z"/></svg>Entrar com Microsoft</a>
+<a class="button sso-g" href="https://treele.us5.glpi-network.cloud/plugins/oauthsso/front/login.php?plugin_oauthsso_applications_id=2&amp;redirect="><svg aria-hidden="true" viewBox="0 0 48 48"><path fill="#4285f4" d="M43.6 24.5c0-1.4-.1-2.7-.4-4H24v7.6h11a9.4 9.4 0 0 1-4.1 6.2v5h6.6c3.8-3.4 6.1-8.6 6.1-14.8z"/><path fill="#34a853" d="M24 44c5.4 0 10-1.8 13.4-4.7l-6.6-5c-1.8 1.2-4.1 2-6.8 2-5.3 0-9.8-3.6-11.4-8.5H5.8V33A20 20 0 0 0 24 44z"/><path fill="#fbbc05" d="M12.6 27.8a12 12 0 0 1 0-7.6V15H5.8a20 20 0 0 0 0 18l6.8-5.2z"/><path fill="#ea4335" d="M24 11.7c2.9 0 5.4 1 7.4 2.9l5.8-5.8A19 19 0 0 0 24 4 20 20 0 0 0 5.8 15l6.8 5.2c1.6-4.9 6.1-8.5 11.4-8.5z"/></svg>Entrar com Google</a></div>
+<p class="local"><a href="https://treele.us5.glpi-network.cloud/">Entrar com usuário e senha</a></p>
+<div class="recovery"><a href="https://passwordreset.microsoftonline.com/">Recuperar senha Microsoft</a><a href="https://treele.us5.glpi-network.cloud/front/lostpassword.php?lostpassword=1">Recuperar senha GLPI</a></div></section>
+<section class="areas" aria-label="Áreas de atendimento">
+<article class="area"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="26" height="17" rx="2"/><path d="M16 22v5m-6 0h12"/></svg><div class="area-copy"><h2>TI</h2><p>Acessos, sistemas e equipamentos.</p></div></article>
+<article class="area"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H7a2 2 0 0 0-2 2v21h22V7a2 2 0 0 0-2-2h-3M11 4h10v5H11zm-1 14 4 4 8-9"/></svg><div class="area-copy"><h2>Qualidade</h2><p>Documentos, treinamentos e ocorrências.</p></div></article>
+</section></div></main>
+<footer><div class="wrap"><span>Central interna de suporte · Treèle Construtora</span><a href="https://treele.com.br/">Site institucional</a></div></footer>
+</body></html>
